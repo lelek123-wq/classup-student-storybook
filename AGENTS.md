@@ -45,3 +45,12 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## ClassUp architecture
+- Public pages show only isolated fictional demo fixtures when signed out; authenticated school reads use `getSchoolData` with `requireSupabaseAuth` and RLS to avoid exposing student information.
+- Keep academic, observation and council mutations in `src/lib/classup.functions.ts`; database policies enforce the staff role independently of UI controls.
+- Keep roles in `user_roles`; new accounts await coordinator approval, except the verified reserved initial coordinator, to prevent self-assigned privileges.
+- Student detail uses a non-nested route filename so its full page replaces the student list rather than rendering beneath it.
+- Photos use a private Storage bucket and expiring signed URLs; no public student photo links.
+- Council decisions are immutable and attributed to the authenticated coordinator to preserve the final record.
+- Keep URL filters and school year in route search, and shared school presentation in `src/components/classup` for consistency across pages.

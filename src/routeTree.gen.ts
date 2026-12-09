@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlunosRouteImport } from './routes/alunos'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BimestresRouteImport } from './routes/bimestres'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
+import { Route as ConselhoRouteImport } from './routes/conselho'
+import { Route as HistoricoRouteImport } from './routes/historico'
+import { Route as ObservacoesRouteImport } from './routes/observacoes'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AlunosIdRouteImport } from './routes/alunos_.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlunosRoute = AlunosRouteImport.update({
+  id: '/alunos',
+  path: '/alunos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BimestresRoute = BimestresRouteImport.update({
+  id: '/bimestres',
+  path: '/bimestres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConselhoRoute = ConselhoRouteImport.update({
+  id: '/conselho',
+  path: '/conselho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoricoRoute = HistoricoRouteImport.update({
+  id: '/historico',
+  path: '/historico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObservacoesRoute = ObservacoesRouteImport.update({
+  id: '/observacoes',
+  path: '/observacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunosIdRoute = AlunosIdRouteImport.update({
+  id: '/alunos_/$id',
+  path: '/alunos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/auth': typeof AuthRoute
+  '/bimestres': typeof BimestresRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/conselho': typeof ConselhoRoute
+  '/historico': typeof HistoricoRoute
+  '/observacoes': typeof ObservacoesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/alunos/$id': typeof AlunosIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/auth': typeof AuthRoute
+  '/bimestres': typeof BimestresRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/conselho': typeof ConselhoRoute
+  '/historico': typeof HistoricoRoute
+  '/observacoes': typeof ObservacoesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/alunos/$id': typeof AlunosIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alunos': typeof AlunosRoute
+  '/auth': typeof AuthRoute
+  '/bimestres': typeof BimestresRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/conselho': typeof ConselhoRoute
+  '/historico': typeof HistoricoRoute
+  '/observacoes': typeof ObservacoesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/alunos_/$id': typeof AlunosIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/alunos'
+    | '/auth'
+    | '/bimestres'
+    | '/configuracoes'
+    | '/conselho'
+    | '/historico'
+    | '/observacoes'
+    | '/reset-password'
+    | '/alunos/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/alunos'
+    | '/auth'
+    | '/bimestres'
+    | '/configuracoes'
+    | '/conselho'
+    | '/historico'
+    | '/observacoes'
+    | '/reset-password'
+    | '/alunos/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/alunos'
+    | '/auth'
+    | '/bimestres'
+    | '/configuracoes'
+    | '/conselho'
+    | '/historico'
+    | '/observacoes'
+    | '/reset-password'
+    | '/alunos_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlunosRoute: typeof AlunosRoute
+  AuthRoute: typeof AuthRoute
+  BimestresRoute: typeof BimestresRoute
+  ConfiguracoesRoute: typeof ConfiguracoesRoute
+  ConselhoRoute: typeof ConselhoRoute
+  HistoricoRoute: typeof HistoricoRoute
+  ObservacoesRoute: typeof ObservacoesRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  AlunosIdRoute: typeof AlunosIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alunos': {
+      id: '/alunos'
+      path: '/alunos'
+      fullPath: '/alunos'
+      preLoaderRoute: typeof AlunosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bimestres': {
+      id: '/bimestres'
+      path: '/bimestres'
+      fullPath: '/bimestres'
+      preLoaderRoute: typeof BimestresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conselho': {
+      id: '/conselho'
+      path: '/conselho'
+      fullPath: '/conselho'
+      preLoaderRoute: typeof ConselhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historico': {
+      id: '/historico'
+      path: '/historico'
+      fullPath: '/historico'
+      preLoaderRoute: typeof HistoricoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/observacoes': {
+      id: '/observacoes'
+      path: '/observacoes'
+      fullPath: '/observacoes'
+      preLoaderRoute: typeof ObservacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alunos_/$id': {
+      id: '/alunos_/$id'
+      path: '/alunos/$id'
+      fullPath: '/alunos/$id'
+      preLoaderRoute: typeof AlunosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlunosRoute: AlunosRoute,
+  AuthRoute: AuthRoute,
+  BimestresRoute: BimestresRoute,
+  ConfiguracoesRoute: ConfiguracoesRoute,
+  ConselhoRoute: ConselhoRoute,
+  HistoricoRoute: HistoricoRoute,
+  ObservacoesRoute: ObservacoesRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  AlunosIdRoute: AlunosIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

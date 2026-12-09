@@ -1,0 +1,19 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useState } from 'react';
+import { z } from 'zod';
+import { Plus, Search, ChevronRight } from 'lucide-react';
+import { useSchool } from '@/components/classup/school-context';
+import { PageHeading, StudentLink, StatusBadge, EmptyState } from '@/components/classup/ui';
+import { StudentForm } from '@/components/classup/forms';
+import { canEditStudents, schoolHead } from '@/lib/classup';
+export const Route = createFileRoute('/alunos')({ validateSearch: z.object({ q: z.string().optional(), class: z.string().optional(), attention: z.boolean().optional(), new: z.boolean().optional() }), head: () => schoolHead('Alunos'), component: StudentsPage });
+function StudentsPage() {
+  const { data, demo } = useSchool();
+  const search = Route.useSearch(); const navigate = Route.useNavigate();
+  const [showForm, setShowForm] = useState(false);
+  const canEdit = !demo && canEditStudents(data.role);
+  const students = data.students.filter(student => (!search.q || `${student.full_name} ${student.enrollment}`.toLocaleLowerCase('pt-BR').includes(search.q.toLocaleLowerCase('pt-BR'))) && (!search.class || student.class_name === search.class) && (!search.attention || student.needs_attention));
+  const classes = [...new Set(data.students.map(student => student.class_name))].toSorted();
+  async function close() { setShowForm(false); await navigate({ search: prev => ({ ...prev, new: undefined }) }); }
+  return <><PageHeading eyebrow="TRAJETÓRIAS EM UM SÓ LUGAR" title="Alunos" description="Conheça, organize e acompanhe cada estudante da sua instituição." action={canEdit ? <button className="button primary" onClick={() => setShowForm(true)}><Plus size={17}/>Cadastrar aluno</button> : demo ? <Link to="/auth" className="button primary"><Plus size={17}/>Entrar para cadastrar</Link> : undefined}/><section className="panel"><div className="toolbar"><label className="search-field"><Search size={18}/><input aria-label="Pesquisar alunos" placeholder="Buscar por nome ou matrícula…" value={search.q ?? ''} onChange={async event => { await navigate({ search: prev => ({ ...prev, q: event.target.value || undefined }), replace: true }); }}/></label><select aria-label="Filtrar turma" className="select-control" value={search.class ?? ''} onChange={async event => { await navigate({ search: prev => ({ ...prev, class: event.target.value || undefined }) }); }}><option value="">Todas as turmas</option>{classes.map(name => <option key={name}>{name}</option>)}</select><select aria-label="Filtrar situação" className="select-control" value={search.attention ? 'attention' : ''} onChange={async event => { await navigate({ search: prev => ({ ...prev, attention: event.target.value === 'attention' || undefined }) }); }}><option value="">Todas as situações</option><option value="attention">Precisam de atenção</option></select></div>{students.length ? <div className="table-scroll"><table className="students-table"><thead><tr><th>ALUNO / MATRÍCULA</th><th>TURMA</th><th>CURSO</th><th>SITUAÇÃO</th><th/></tr></thead><tbody>{students.map(student => <tr key={student.id}><td><StudentLink student={student}/></td><td><span className="class-badge">{student.class_name}</span></td><td>{student.course}</td><td><StatusBadge attention={student.needs_attention}/></td><td><Link className="table-arrow" aria-label={`Ver ficha de ${student.full_name}`} to="/alunos/$id" params={{ id: student.id }}><ChevronRight size={18}/></Link></td></tr>)}</tbody></table></div> : <EmptyState title="Nenhum aluno encontrado" description="Cadastre um aluno ou ajuste os filtros da pesquisa."/>}<div className="table-caption">{students.length} de {data.students.length} alunos · Ano letivo 2026</div></section>{canEdit && (showForm || search.new) && <StudentForm onClose={() => { close().catch(console.error); }}/>}</>;
+}

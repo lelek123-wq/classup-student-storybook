@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796843875100,
+      "tag": "0000_classup_school_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796843896715,
+      "tag": "0001_reserve_initial_coordinator",
+      "breakpoints": true
+    }
+  ]
+}
