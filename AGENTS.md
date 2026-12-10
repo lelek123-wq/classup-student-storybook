@@ -54,3 +54,5 @@ Common findings:
 - Photos use a private Storage bucket and expiring signed URLs; no public student photo links.
 - Council decisions are immutable and attributed to the authenticated coordinator to preserve the final record.
 - Keep URL filters and school year in route search, and shared school presentation in `src/components/classup` for consistency across pages.
+- Password recovery recognizes the auth recovery event and verifies an already-established session because the auth client consumes URL tokens before React mounts; hosted auth remains responsible for authorizing password updates.
+- Auth and password-recovery pages do not load school records, preventing school-query suspension from remounting and clearing their forms.

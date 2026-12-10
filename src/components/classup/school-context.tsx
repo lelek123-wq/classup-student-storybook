@@ -1,7 +1,7 @@
 import { createContext, useContext, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { useRouter } from '@tanstack/react-router';
+import { useLocation, useRouter } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { getSchoolData } from '@/lib/classup.functions';
 import { demoData } from '@/lib/classup-demo';
@@ -18,6 +18,7 @@ export function SchoolProvider({ children }: { children: ReactNode }) {
   const [userId, setUserId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const router = useRouter();
+  const pathname = useLocation({ select: location => location.pathname });
   const client = useQueryClient();
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
@@ -30,7 +31,7 @@ export function SchoolProvider({ children }: { children: ReactNode }) {
     supabase.auth.getUser().then(({ data }) => { setUserId(data.user?.id ?? null); setReady(true); }).catch(() => { setReady(true); });
     return () => subscription.unsubscribe();
   }, [client, router]);
-  if (!ready) return <SchoolContext.Provider value={{ data: demoData, demo: true }}>{children}</SchoolContext.Provider>;
+  if (!ready || pathname === '/auth' || pathname === '/reset-password') return <SchoolContext.Provider value={{ data: demoData, demo: true }}>{children}</SchoolContext.Provider>;
   if (!userId) return <SchoolContext.Provider value={{ data: demoData, demo: true }}>{children}</SchoolContext.Provider>;
   return <Suspense fallback={<div className="loading-screen">Carregando seus registros escolares…</div>}><SchoolLoader userId={userId}>{children}</SchoolLoader></Suspense>;
 }
